@@ -1,0 +1,209 @@
+
+
+
+
+    window.TestDome = window.TestDome || {};
+    window.TestDome.AppSettings = window.TestDome.AppSettings || {};
+    Object.assign(window.TestDome.AppSettings, {
+        "environment": "production",
+        "publicAppUrl": "https://www.testdome.com",
+        "platformAppUrl": "https://app.testdome.com",
+        "apiUrl": "https://api.testdome.com",
+        "apiVersion": "3",
+        "apiPublicVersion": "2",
+        "scheduleDemoUrl": "https://calendly.com/testdome-igor", 
+        "isPublicApp": true,
+        "isPlatformApp": false,
+        "googleTagManagerId": "GTM-MDPRPLM",
+        "supportEmail": "support@testdome.com",
+        "supportWebsite": "https://support.testdome.com/",
+        "salesEmail": "sales@testdome.com",
+        "blogWebsite": "https://blog.testdome.com/",
+        "cookieNameSuffix": "",
+        "oldAppDeprecationDate": "November 19th, 2021",
+        "signedOutPage.lastBlogEntryTitle": "How Cognitive Ability Tests Improve Hiring Outcomes &#x2013; Predict Performance with Data",
+        "signedOutPage.lastBlogEntryUrl": "https://blog.testdome.com/cognitive-ability-tests-improve-hiring-performance/",
+        "simultaneousCandidateInviteWarningThreshold": 100,
+        "interviewsWebSocketsServer": "wss://ws.testdome.com",
+        "question.nextDeprecationDate": "2025-01-01 00:00:00Z",
+        "aiResistantTagEnabled": true,
+        "sampleInterviewVideoEnabled": true,
+        "chatGptAiResistanceThreshold": 42,
+        "jaaS": {
+          "domain": "8x8.vc",
+          "appId": "vpaas-magic-cookie-d74e5f1d50e544eab837bca416317485",
+          "apiKey": "vpaas-magic-cookie-d74e5f1d50e544eab837bca416317485/d283c6"
+        },
+        "smartRecruiters": {
+            "integration": {
+                "setupUrl": "https://www.smartrecruiters.com/settings/administration/app-management/partner-integration/7bf7d7f9-c2db-4e7f-a361-df46cfbcbd6e/assessments/ad4d79be-8c40-4d4a-a195-fcdce88153d6/settings",
+            }
+        }
+    });
+
+
+
+// This script sets up analytics cookies RT_NewVisitor and RT_ClientId.
+// We do this using JS to avoid any issues that may happen due to resources being cached by Azure FrontDoor.
+(function () {
+    function unixTimeStamp() {
+        return Math.floor(new Date().getTime() / 1000);
+    }
+    
+    function cookieExpirationDate() {
+        const date = new Date();
+        date.setFullYear(date.getFullYear() + 2);
+        return date.toUTCString();
+    }
+    
+    function uuid() {
+        if (window.crypto && typeof window.crypto.randomUUID === 'function') {
+            return crypto.randomUUID();
+        } else {
+            const getRandomValues = crypto.getRandomValues || msCrypto.getRandomValues; 
+            return ([1e7]+-1e3+-4e3+-8e3+-1e11).replace(/[018]/g, function (c) {
+                return (c ^ getRandomValues(new Uint8Array(1))[0] & 15 >> c / 4).toString(16);
+            });
+        }
+    }
+    
+    if (document.cookie.indexOf('_ga=') < 0 &&
+        document.cookie.indexOf('RT_NewVisitor=') < 0) {
+        document.cookie = 'RT_NewVisitor=' + unixTimeStamp() +
+            ';domain=.testdome.com' +
+            ';path=/' +
+            ';expires=' + cookieExpirationDate();
+    }
+    
+    if (document.cookie.indexOf('RT_ClientId=') < 0) {
+        const clientId = uuid();
+        
+        document.cookie = 'RT_ClientId=' + clientId +
+            ';domain=.testdome.com' +
+            ';path=/' +
+            ';expires=' + cookieExpirationDate();
+            
+        window.dataLayer = window.dataLayer || [];
+        window.dataLayer.push({ client_id: clientId });
+    }
+})();
+
+
+    
+        !function(T,l,y){var S=T.location,k="script",D="instrumentationKey",C="ingestionendpoint",I="disableExceptionTracking",E="ai.device.",b="toLowerCase",w="crossOrigin",N="POST",e="appInsightsSDK",t=y.name||"appInsights";(y.name||T[e])&&(T[e]=t);var n=T[t]||function(d){var g=!1,f=!1,m={initialize:!0,queue:[],sv:"5",version:2,config:d};function v(e,t){var n={},a="Browser";return n[E+"id"]=a[b](),n[E+"type"]=a,n["ai.operation.name"]=S&&S.pathname||"_unknown_",n["ai.internal.sdkVersion"]="javascript:snippet_"+(m.sv||m.version),{time:function(){var e=new Date;function t(e){var t=""+e;return 1===t.length&&(t="0"+t),t}return e.getUTCFullYear()+"-"+t(1+e.getUTCMonth())+"-"+t(e.getUTCDate())+"T"+t(e.getUTCHours())+":"+t(e.getUTCMinutes())+":"+t(e.getUTCSeconds())+"."+((e.getUTCMilliseconds()/1e3).toFixed(3)+"").slice(2,5)+"Z"}(),iKey:e,name:"Microsoft.ApplicationInsights."+e.replace(/-/g,"")+"."+t,sampleRate:100,tags:n,data:{baseData:{ver:2}}}}var h=d.url||y.src;if(h){function a(e){var t,n,a,i,r,o,s,c,u,p,l;g=!0,m.queue=[],f||(f=!0,t=h,s=function(){var e={},t=d.connectionString;if(t)for(var n=t.split(";"),a=0;a<n.length;a++){var i=n[a].split("=");2===i.length&&(e[i[0][b]()]=i[1])}if(!e[C]){var r=e.endpointsuffix,o=r?e.location:null;e[C]="https://"+(o?o+".":"")+"dc."+(r||"services.visualstudio.com")}return e}(),c=s[D]||d[D]||"",u=s[C],p=u?u+"/v2/track":d.endpointUrl,(l=[]).push((n="SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details)",a=t,i=p,(o=(r=v(c,"Exception")).data).baseType="ExceptionData",o.baseData.exceptions=[{typeName:"SDKLoadFailed",message:n.replace(/\./g,"-"),hasFullStack:!1,stack:n+"\nSnippet failed to load ["+a+"] -- Telemetry is disabled\nHelp Link: https://go.microsoft.com/fwlink/?linkid=2128109\nHost: "+(S&&S.pathname||"_unknown_")+"\nEndpoint: "+i,parsedStack:[]}],r)),l.push(function(e,t,n,a){var i=v(c,"Message"),r=i.data;r.baseType="MessageData";var o=r.baseData;return o.message='AI (Internal): 99 message:"'+("SDK LOAD Failure: Failed to load Application Insights SDK script (See stack for details) ("+n+")").replace(/\"/g,"")+'"',o.properties={endpoint:a},i}(0,0,t,p)),function(e,t){if(JSON){var n=T.fetch;if(n&&!y.useXhr)n(t,{method:N,body:JSON.stringify(e),mode:"cors"});else if(XMLHttpRequest){var a=new XMLHttpRequest;a.open(N,t),a.setRequestHeader("Content-type","application/json"),a.send(JSON.stringify(e))}}}(l,p))}function i(e,t){f||setTimeout(function(){!t&&m.core||a()},500)}var e=function(){var n=l.createElement(k);n.src=h;n.defer=true;var e=y[w];return!e&&""!==e||"undefined"==n[w]||(n[w]=e),n.onload=i,n.onerror=a,n.onreadystatechange=function(e,t){"loaded"!==n.readyState&&"complete"!==n.readyState||i(0,t)},n}();y.ld<0?l.getElementsByTagName("head")[0].appendChild(e):setTimeout(function(){l.getElementsByTagName(k)[0].parentNode.appendChild(e)},y.ld||0)}try{m.cookie=l.cookie}catch(p){}function t(e){for(;e.length;)!function(t){m[t]=function(){var e=arguments;g||m.queue.push(function(){m[t].apply(m,e)})}}(e.pop())}var n="track",r="TrackPage",o="TrackEvent";t([n+"Event",n+"PageView",n+"Exception",n+"Trace",n+"DependencyData",n+"Metric",n+"PageViewPerformance","start"+r,"stop"+r,"start"+o,"stop"+o,"addTelemetryInitializer","setAuthenticatedUserContext","clearAuthenticatedUserContext","flush"]),m.SeverityLevel={Verbose:0,Information:1,Warning:2,Error:3,Critical:4};var s=(d.extensionConfig||{}).ApplicationInsightsAnalytics||{};if(!0!==d[I]&&!0!==s[I]){var c="onerror";t(["_"+c]);var u=T[c];T[c]=function(e,t,n,a,i){var r=u&&u(e,t,n,a,i);return!0!==r&&m["_"+c]({message:e,url:t,lineNumber:n,columnNumber:a,error:i}),r},d.autoExceptionInstrumented=!0}return m}(y.cfg);function a(){y.onInit&&y.onInit(n)}(T[t]=n).queue&&0===n.queue.length?(n.queue.push(a),n.trackPageView({})):a()}(window,document,{
+        src: "https://js.monitor.azure.com/scripts/b/ai.2.min.js",
+        onInit: function(sdk) {
+            sdk.addTelemetryInitializer(function(item) {
+              item.tags = item.tags || [];
+              item.tags["ai.cloud.role"] = "WEB";
+            });
+        },
+        cfg: {
+            instrumentationKey: "4d67b2ff-b1cc-45c5-bec3-9dd222f01195",
+            enableAutoRouteTracking: true,
+            disableAjaxTracking: true,
+            disableFetchTracking: true,
+            disablePageUnloadEvents: ["unload"],
+        }});
+    
+
+    
+        (function(h,o,u,n,d) {
+            h=h[d]=h[d]||{q:[],onReady:function(c){h.q.push(c)}}
+            d=o.createElement(u);d.defer=true;d.src=n
+            n=o.getElementsByTagName(u)[0];n.parentNode.insertBefore(d,n)
+        })(window,document,'script','https://www.datadoghq-browser-agent.com/eu1/v5/datadog-rum.js','DD_RUM')
+        DD_RUM.onReady(function() {
+            function getUmbrellaRoute(url) {
+                const dynamicPrefixes = [
+                    '/questions/',
+                    '/tests/',
+                ];
+
+                return dynamicPrefixes.find(function(prefix) {
+                    return url.pathname && url.pathname.startsWith(prefix);
+                });
+            }
+            
+            const configuration = {
+                PublicApp: {"RumAppName":"public-app","RumAppId":"9cc0851b-3881-4b84-bac9-89aa9a781d25","SamplingPercentage":20},
+                CustomerApp: {"RumAppName":"customer-app","RumAppId":"e9d6d431-9ec2-4c39-b089-64919360ba2b","SamplingPercentage":100},
+                InterviewsApp: {"RumAppName":"interviews-app","RumAppId":"c8bdc287-dfda-43b9-84c0-fae9fe6e72d8","SamplingPercentage":100},
+                ScreeningApp: {"RumAppName":"screening-app","RumAppId":"4d3a4b04-b20a-4809-81d9-d42b1c39feeb","SamplingPercentage":100},
+            }
+            
+            const isAnonymous = true;
+            const isPlatformApp = false
+            const isScreeningApp = isPlatformApp && window.location.href.includes('/screening/');
+            const isInterviewsApp = isPlatformApp && window.location.href.includes('/interviews/');
+            const isChallenger = isPlatformApp && window.location.href.includes('/screening/challenge');
+            
+            function getConfiguration() {
+                if (isChallenger) {
+                    return {
+                        ...configuration.ScreeningApp,
+                        SamplingPercentage: configuration
+                        .PublicApp
+                        .SamplingPercentage,
+                    };
+                }
+                
+                if (isInterviewsApp) {
+                    return configuration.InterviewsApp;
+                }
+
+                if (isScreeningApp) {
+                    return configuration.ScreeningApp;
+                }
+
+                if (isAnonymous) {
+                    return configuration.PublicApp;
+                }
+
+                if (isPlatformApp) {
+                    return configuration.CustomerApp;
+                }
+                
+                return configuration.PublicApp;
+            }
+            
+            const config = getConfiguration();
+
+            DD_RUM.init({
+                site: "datadoghq.eu",
+                clientToken: "pub3fa15c3ffc05c4b1b091c4d42e1bf63d",
+                applicationId: config.RumAppId,
+                service: config.RumAppName,
+                env: "production",
+                sessionSampleRate: config.SamplingPercentage,
+                sessionReplaySampleRate: 100,
+                trackUserInteractions: true,
+                defaultPrivacyLevel: 'allow',
+                beforeSend: function(event) {
+                    if (event.error && event.error.type === 'CanceledError') {
+                        return false;
+                    }
+
+                    if (event.error &&
+                        event.error.message &&
+                        event.error.message.startsWith('OperationCanceledError')) {
+                        return false;
+                    }
+                
+                    if (event.type === 'view' && event.view.url) {
+                        const url = new URL(event.view.url);
+                        const umbrellaRouteName = getUmbrellaRoute(url);
+
+                        if (umbrellaRouteName) {
+                            const umbrellaPath = umbrellaRouteName + '?';
+                            url.pathname = umbrellaPath;
+                            event.view.url = url.toString();
+                        }
+                    }
+                }
+            });
+
+
+                 DD_RUM.clearUser();
+                        })
+    

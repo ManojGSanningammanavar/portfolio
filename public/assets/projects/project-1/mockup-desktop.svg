@@ -1,0 +1,9 @@
+<svg width="800" height="600" viewBox="0 0 800 600" xmlns="http://www.w3.org/2000/svg">
+  <rect width="800" height="600" fill="#1e293b"/>
+  <rect x="50" y="50" width="700" height="500" rx="10" fill="#334155" stroke="#64748b" stroke-width="2"/>
+  <circle cx="400" cy="200" r="80" fill="#8b5cf6" opacity="0.3"/>
+  <rect x="250" y="300" width="300" height="20" fill="#64748b"/>
+  <rect x="300" y="340" width="200" height="20" fill="#64748b"/>
+  <text x="400" y="420" text-anchor="middle" fill="#94a3b8" font-family="Arial" font-size="18">AI Grant & Funding Finder</text>
+  <text x="400" y="450" text-anchor="middle" fill="#64748b" font-family="Arial" font-size="14">Add project screenshot here</text>
+</svg>
